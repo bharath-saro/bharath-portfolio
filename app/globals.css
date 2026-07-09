@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #12131c;
+  --foreground: #f8fafc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), Arial, sans-serif;
+  
+  --color-brand-dark: #12131c;
+  --color-brand-card: #191b26;
+  --color-brand-accent: #5e60e7;
+  --color-brand-accent-hover: #4f46e5;
+  --color-brand-gray: #94a3b8;
+  --color-brand-border: rgba(255, 255, 255, 0.08);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-float-shopify: floatShopify 10s ease-in-out infinite;
+  --animate-float-cinema: floatCinema 11s ease-in-out infinite;
+  --animate-float-photoshop: floatPhotoshop 12s ease-in-out infinite;
+  --animate-float-wordpress: floatWordPress 9s ease-in-out infinite;
+  --animate-float-woocommerce: floatWooCommerce 13s ease-in-out infinite;
+
+  @keyframes floatShopify {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(22px) rotate(4deg); }
+  }
+  @keyframes floatCinema {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(-4deg); }
+  }
+  @keyframes floatPhotoshop {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(20px, 20px) rotate(6deg); }
+  }
+  @keyframes floatWordPress {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(25px, 0px) rotate(-5deg); }
+  }
+  @keyframes floatWooCommerce {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(20px, -20px) rotate(5deg); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Wavy underline decoration */
+.wavy-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.wavy-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C150,90 350,10 500,50 C650,90 850,10 1000,50 C1150,90 1350,10 1500,50 L1500,120 L0,120 Z' fill='%235e60e7' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Concentric ring animation (soft glow / slow spin) */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+/* Custom Scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #12131c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d3e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e60e7;
 }
